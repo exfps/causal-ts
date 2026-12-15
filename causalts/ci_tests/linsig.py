@@ -889,6 +889,12 @@ class LinSig(CIT_Base):
         backend="auto",
         **kwargs,
     ):
+        """``approx`` picks the p-value method: ``"hbe"`` (default), ``"gamma"``
+        or ``"perm"``."""
+        if approx not in ("hbe", "gamma", "perm"):
+            raise ValueError(
+                f"approx must be one of 'hbe', 'gamma', 'perm', got {approx!r}"
+            )
         device = resolve_device(self, device, locals())
         if "thresh_rel" in kwargs:
             raise TypeError(

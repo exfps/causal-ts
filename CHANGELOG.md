@@ -299,6 +299,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+* `KCI`, `RCoT` and `LinSig` reject an unknown `approx` value with a
+  `ValueError` when built. A typo had silently run another p-value method or
+  failed at the first test with an unrelated error.
 * `plot_graph`'s automatic node size (`node_size=None`) no longer lets nodes
   cover each other: the height grows past 0.2 only up to half the distance
   between the two closest nodes (divided by `node_aspect` above 1), a node

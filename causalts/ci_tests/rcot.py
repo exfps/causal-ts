@@ -472,6 +472,10 @@ class RCoT(CIT_Base):
             or ``"numpy"``. The random features come from each library's own RNG,
             so NumPy p-values differ from torch's for the same seed.
         """
+        if approx not in ("hbe", "sw", "perm"):
+            raise ValueError(
+                f"approx must be one of 'hbe', 'sw', 'perm', got {approx!r}"
+            )
         device = resolve_device(self, device, locals())
         self._be = resolve_backend(self, backend, device)
         self.backend_name = self._be.name

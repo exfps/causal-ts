@@ -1311,7 +1311,7 @@ def kci_cind(
         p_val = 1 - gamma.cdf(x, a=k, scale=2)
         return p_val, be.item(stat)
     else:
-        raise Exception(f"{approx} for KCIT Has not bben implemented")
+        raise ValueError(f"{approx} for KCIT has not been implemented")
 
 
 class KCI(CIT_Base):
@@ -1349,8 +1349,16 @@ class KCI(CIT_Base):
             data (numpy.ndarray): Input data matrix.
             device (str, optional): Device to use ('cuda' or 'cpu'). Defaults to None.
             backend (str, optional): ``"auto"`` (default), ``"torch"`` or ``"numpy"``.
+            approx (str, optional): p-value method: ``"hbe"`` (default), ``"sw"``,
+                ``"perm"`` or ``"bootstrap"``.
             kwargs: Additional parameters for KCI.
         """
+        approx = kwargs.get("approx", "hbe")
+        if approx not in ("hbe", "sw", "perm", "bootstrap"):
+            raise ValueError(
+                "approx must be one of 'hbe', 'sw', 'perm', 'bootstrap', "
+                f"got {approx!r}"
+            )
         device = resolve_device(self, device, locals())
         self._be = resolve_backend(self, kwargs.pop("backend", "auto"), device)
         self.backend_name = self._be.name
